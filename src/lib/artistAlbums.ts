@@ -1,7 +1,6 @@
 /** How an artist's albums split between "Discography" and "Appears on". */
-import { type Album, type GuestAlbum } from '@/api/subsonic';
-
-const byYear = (a: Album, b: Album) => (b.year ?? 0) - (a.year ?? 0);
+import type { Album, GuestAlbum } from '@/api/subsonic';
+import { newestFirst } from '@/lib/releaseDate';
 
 /**
  * Some servers (Navidrome with artist participations on) list collaboration
@@ -22,7 +21,7 @@ export function splitArtistAlbums(
   // still the best evidence of what's the artist's own.
   const ownIds = new Set(albums.map((a) => a.id));
   return {
-    own: albums.filter((a) => !confirmedIds.has(a.id)).sort(byYear),
-    guest: guests.filter((a) => a.confirmed || !ownIds.has(a.id)).sort(byYear),
+    own: albums.filter((a) => !confirmedIds.has(a.id)).sort(newestFirst),
+    guest: guests.filter((a) => a.confirmed || !ownIds.has(a.id)).sort(newestFirst),
   };
 }

@@ -22,6 +22,7 @@ import { hashKey } from '@/lib/localLibrary';
 import { canEditTracks, indicesToRemove, missingFrom, needsFetch, presentIn } from '@/lib/playlistMembership';
 import { bump } from '@/lib/perfLog';
 import { queryClient } from '@/lib/query';
+import { releaseValue } from '@/lib/releaseDate';
 import { getItem, setItem } from '@/lib/storage';
 import { useLastPlayed } from '@/store/lastPlayed';
 import { useLibraryMirror } from '@/store/libraryMirror';
@@ -2208,22 +2209,6 @@ const ALBUM_SORT_FIELD: Partial<
   recent: 'played',
   frequent: 'playCount',
 };
-
-/**
- * The release date as one comparable number (YYYYMMDD), or -Infinity when the
- * record does not say.
- *
- * A record released this March and one released this November are the same
- * `year`, which is the only thing `getAlbumList2` sorts by: the server breaks
- * that tie with the album name, so "New releases" came out as a slice of the
- * alphabet. The day is in the answer already (OpenSubsonic), and this is what
- * reads it.
- */
-function releaseValue(album: Subsonic.Album): number {
-  const d = album.originalReleaseDate ?? album.releaseDate;
-  if (d?.year) return d.year * 10000 + (d.month ?? 0) * 100 + (d.day ?? 0);
-  return album.year != null ? album.year * 10000 : -Infinity;
-}
 
 /**
  * Newest release first, and the most recently added of those that came out the

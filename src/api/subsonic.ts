@@ -253,7 +253,7 @@ export interface Album {
    * The day the record came out, not just its year (OpenSubsonic; Navidrome
    * sends both). `year` is all `getAlbumList2` sorts by, so everything released
    * in the same year ties and the server falls back to the album name: this is
-   * what puts the newest first (see `releaseValue` in data.ts).
+   * what puts the newest first (see `lib/releaseDate`).
    */
   originalReleaseDate?: { year?: number; month?: number; day?: number };
   /** The day this particular edition came out (OpenSubsonic). Fallback for

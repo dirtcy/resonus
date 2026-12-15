@@ -16,6 +16,7 @@ import { type ReactNode, useMemo, useRef } from 'react';
 
 import { type Album } from '@/api/subsonic';
 import { SortSheet } from '@/components/SortSheet';
+import { newestFirst } from '@/lib/releaseDate';
 import { useSortPrefs, type AlbumSortField, type SortPref } from '@/store/sortPrefs';
 
 const SORT_LABEL: Record<AlbumSortField, string> = {
@@ -53,9 +54,9 @@ export function useAlbumSort<T extends Album>(source: T[], persistKey: string): 
     const sign = dir === 'asc' ? 1 : -1;
     const arr = [...source];
     if (field === 'alpha') arr.sort((a, b) => sign * cmp(a.name, b.name));
-    // An album with no year at all counts as year zero, which is where it was
-    // already going: the split that feeds these lists says the same.
-    else arr.sort((a, b) => sign * ((a.year ?? 0) - (b.year ?? 0)) || cmp(a.name, b.name));
+    // An album with no date at all counts as the oldest, as in the split that
+    // feeds these lists.
+    else arr.sort((a, b) => sign * newestFirst(b, a) || cmp(a.name, b.name));
     return arr;
   }, [source, field, dir]);
 

@@ -25,6 +25,7 @@ Releases before 0.2.1 are only listed on the
 
 ### Fixed
 
+- Albums sort by their full release date, not only the year, on the artist page, in the discography and in "More from"; "New releases" also reads it when the server sends an empty original date.
 - Playlists: holding a song at the edge while reordering scrolls the list smoothly instead of in jolts, and the song lands where it was let go (#336).
 - Diagnostics: the section titles line up with the lines under them.
 - Discord: album covers show for most songs again; their links were cut short and most never loaded.

@@ -10,6 +10,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import { getArtist } from '@/api/data';
 import { AlbumCard } from '@/components/AlbumCard';
 import { useT } from '@/i18n';
+import { newestFirst } from '@/lib/releaseDate';
 import { useAuthStore } from '@/store/auth';
 import { fontSize, spacing, themed, tracking } from '@/theme';
 
@@ -31,7 +32,7 @@ export function MoreFromArtist({ artistId, artistName, currentAlbumId }: Props) 
 
   const albums = [...(data?.albums ?? [])]
     .filter((a) => a.id !== currentAlbumId)
-    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0));
+    .sort(newestFirst);
 
   if (albums.length === 0) return null;
 
