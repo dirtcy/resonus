@@ -14,6 +14,9 @@ name: Test APK
 # out there takes the first APK a release has, and could pick this one.
 
 on:
+  # Fork only: builds on every push to this branch.
+  push:
+    branches: [test-build]
   workflow_dispatch:
     inputs:
       note:

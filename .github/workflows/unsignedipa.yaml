@@ -7,6 +7,8 @@ name: Build unsigned iOS IPA
 on:
   workflow_dispatch:
   push:
+    # Fork only: builds on every push to this branch.
+    branches: [test-build]
     tags:
       - 'v*'
 
