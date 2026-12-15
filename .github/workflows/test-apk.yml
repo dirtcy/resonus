@@ -57,25 +57,23 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Fork only: its own id and name, so it installs next to the official app.
+      - name: Test identity
+        run: |
+          sed -i 's/"package": "com.juananzzz.resonus"/"package": "com.juananzzz.resonus.datetest"/; s/"name": "Resonus"/"name": "Resonus Test"/' app.json
+          grep -q 'resonus.datetest' app.json && grep -q 'Resonus Test' app.json
+
       - name: Prebuild (Android)
         run: pnpm expo prebuild --clean -p android
 
-      # Signed with the same key as a release, so it installs over one instead
-      # of asking to uninstall first. That is the whole point of a test build:
-      # keeping the downloads and the offline copy that the bug needs.
-      - name: Decode release keystore
-        run: echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.jks"
-
+      # Fork only: no release key here, so withReleaseSigning falls back to the
+      # debug key.
       - name: Build release APK
         env:
           # Stamped into the bundle so the diagnostics screen can say which
           # build a report came from: a test APK carries the same version as
           # the release it was branched from.
           EXPO_PUBLIC_COMMIT: ${{ github.sha }}
-          RESONUS_KEYSTORE_FILE: ${{ runner.temp }}/release.jks
-          RESONUS_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          RESONUS_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          RESONUS_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           chmod +x android/gradlew
           if [ "${{ inputs.abi }}" = x86_64 ]; then abis=x86_64; else abis=armeabi-v7a,arm64-v8a; fi
